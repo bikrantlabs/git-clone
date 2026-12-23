@@ -42,7 +42,7 @@ Repository::Repository(const fs::path &path, const bool create_new = false) {
 
   this->validate_version();
 };
-
+filesystem::path Repository::get_git_dir() const { return this->git_dir; }
 void Repository::load_config() {
   auto config_path = this->config_dir;
 
@@ -88,6 +88,9 @@ void Repository::setup_default_config() {
   this->config["core"]["bare"] = false;
 
   this->config.save(this->config_dir);
+  FileSystem::write(this->git_dir / "descriptionk",
+                    "Unnamed repository; edit this file 'description' to name "
+                    "the repository.");
 }
 
 std::optional<Repository> Repository::find(const filesystem::path &path,

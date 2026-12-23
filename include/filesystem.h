@@ -12,6 +12,9 @@ namespace FileSystem {
  */
 void write(const fs::path &path, const std::string &content);
 
+/** Read and return the entire contents of a file. */
+std::string read(const fs::path &path);
+
 /**
  * Create all directories and parent directories to a path.
  */

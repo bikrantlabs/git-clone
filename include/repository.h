@@ -21,6 +21,7 @@ public:
    * Return existing repository, or create new repository.
    */
   Repository(const filesystem::path &path, const bool create_new);
+  filesystem::path get_git_dir() const;
 
   /**
    * Return repository if the ".git" is found in parent directory recursively.
@@ -28,4 +29,6 @@ public:
    */
   static std::optional<Repository> find(const filesystem::path &path,
                                         bool required);
+
+  filesystem::path get_path();
 };

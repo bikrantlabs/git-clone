@@ -1,5 +1,3 @@
 #!/bin/bash
 
-# make -s build > /dev/null
-
-make -s build-run ARGS="$@"
+make -s build && exec ./build/git-clone "$@"

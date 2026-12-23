@@ -20,6 +20,20 @@ void write(const fs::path &path, const std::string &content) {
   file << content;
 }
 
+std::string read(const fs::path &path) {
+  if (!fs::exists(path)) {
+    throw std::runtime_error("File does not exist: " + path.string());
+  }
+
+  std::ifstream file(path, std::ios::binary);
+  if (!file.is_open()) {
+    throw std::runtime_error("Failed to open file: " + path.string());
+  }
+
+  return std::string(std::istreambuf_iterator<char>(file),
+                     std::istreambuf_iterator<char>());
+}
+
 void create_dir(const fs::path &path) { fs::create_directories(path); }
 
 void create_file(const fs::path &path) {
