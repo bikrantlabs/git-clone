@@ -27,8 +27,7 @@ public:
    * Return repository if the ".git" is found in parent directory recursively.
    * Useful when running git commands in nested work tree.
    */
-  static std::optional<Repository> find(const filesystem::path &path,
-                                        bool required);
+  static Repository find(const filesystem::path &path);
 
   filesystem::path get_path();
 };

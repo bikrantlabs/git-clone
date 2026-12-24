@@ -92,24 +92,18 @@ void Repository::setup_default_config() {
                     "Unnamed repository; edit this file 'description' to name "
                     "the repository.");
 }
+Repository Repository::find(const fs::path &path) {
+  fs::path current = FileSystem::absolute_path(path);
 
-std::optional<Repository> Repository::find(const filesystem::path &path,
-                                           bool required = true) {
-  fs::path absolute_path = FileSystem::absolute_path(path);
-
-  if (FileSystem::is_directory(path / ".git")) {
-    return Repository(path);
+  if (FileSystem::is_directory(current / ".git")) {
+    return Repository(current);
   }
-  // Recurse in parent/ Move one step up.
-  auto parent = FileSystem::absolute_path(path / "..");
 
-  if (parent == path) {
-    // Path is root
-    if (required) {
-      throw runtime_error("No git directory");
-    } else {
-      return std::nullopt;
-    }
+  fs::path parent = current.parent_path();
+
+  if (parent == current) {
+    throw std::runtime_error("No git directory");
   }
-  return find(parent, required);
+
+  return find(parent);
 }

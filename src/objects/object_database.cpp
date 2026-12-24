@@ -49,3 +49,10 @@ std::string ObjectDatabase::generate_hash(GitObject &object) {
   auto hash = sha1::hash(content);
   return hash;
 }
+
+std::string ObjectDatabase::find_object(Repository &repo,
+                                        const std::string &sha, bool follow) {
+
+  // TODO: Implement later
+  return sha;
+}

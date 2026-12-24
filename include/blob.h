@@ -11,5 +11,5 @@ public:
   std::string type() const override;
   std::string content() const override;
   std::string serialize() const override;
-  static Blob deserialize(const std::string &serialized);
+  static Blob deserialize(const std::string &raw_content);
 };

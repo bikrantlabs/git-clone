@@ -42,7 +42,7 @@ void setup_hash_object(CLI::App &app) {
   cmd->add_option("path", args->path, "File to hash")->required();
   cmd->add_flag("-w", args->write, "Write to objects");
   cmd->callback([args] {
-    Repository repo = Repository(GIT_WORKTREE_DEV, false);
+    Repository repo = Repository::find(GIT_WORKTREE_DEV);
     fs::path filepath = GIT_WORKTREE_DEV / args->path;
     Blob blob(FileSystem::read(filepath));
     std::string hash = ObjectDatabase::generate_hash(blob);
@@ -62,7 +62,7 @@ void setup_cat_file(CLI::App &app) {
   cmd->add_option("hash", *hash, "Object SHA-1 hash")->required();
 
   cmd->callback([hash] {
-    Repository repo = Repository(GIT_WORKTREE_DEV, false);
+    Repository repo = Repository::find(GIT_WORKTREE_DEV);
     auto object = ObjectDatabase::read(*hash, repo);
     std::cout << object->content() << std::endl;
   });
