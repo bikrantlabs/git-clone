@@ -1,6 +1,7 @@
 // commands.cpp
 #include "commands.h"
 #include "blob.h"
+#include "log_command.h"
 #include "object_database.h"
 #include "repository.h"
 #include <CLI/CLI.hpp>
@@ -65,5 +66,19 @@ void setup_cat_file(CLI::App &app) {
     Repository repo = Repository::find(GIT_WORKTREE_DEV);
     auto object = ObjectDatabase::read(*hash, repo);
     std::cout << object->content() << std::endl;
+  });
+}
+
+void setup_log(CLI::App &app) {
+  auto sha = std::make_shared<std::string>("HEAD"); // Default head
+
+  auto *cmd = app.add_subcommand("log", "Log commit history");
+  cmd->add_option("sha", *sha, "Commit SHA to start log from");
+
+  cmd->callback([sha] {
+    Repository repo = Repository::find(GIT_WORKTREE_DEV);
+    LogCommand log_command(repo);
+
+    log_command.execute(std::optional<std::string>(*sha));
   });
 }

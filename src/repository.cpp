@@ -1,6 +1,8 @@
 #include "repository.h"
 #include "filesystem.h"
 #include "inicpp.h"
+#include "object_database.h"
+#include "string_utils.h"
 #include <filesystem>
 #include <iostream>
 #include <optional>
@@ -88,7 +90,7 @@ void Repository::setup_default_config() {
   this->config["core"]["bare"] = false;
 
   this->config.save(this->config_dir);
-  FileSystem::write(this->git_dir / "descriptionk",
+  FileSystem::write(this->git_dir / "description",
                     "Unnamed repository; edit this file 'description' to name "
                     "the repository.");
 }
@@ -106,4 +108,26 @@ Repository Repository::find(const fs::path &path) {
   }
 
   return find(parent);
+}
+
+std::string Repository::resolve_revision(const std::string &revision) {
+  std::string sha;
+
+  if (string_utils::to_lowercase(revision) == "head") {
+    fs::path head_file = this->git_dir / "HEAD";
+    std::string head_content = FileSystem::read(head_file);
+
+    auto splitted = string_utils::split(head_content, ":");
+    auto ref = string_utils::strip(splitted.back());
+
+    // Go inside referenced file: refs/head/... and read the sha
+    sha = FileSystem::read(this->git_dir / ref);
+    return string_utils::strip(sha); // Remove new line character
+
+  } else {
+    // Full commit sha
+    sha = ObjectDatabase::find_object(revision, *this);
+  }
+
+  return sha;
 }

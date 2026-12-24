@@ -10,9 +10,8 @@ struct ObjectPath {
 };
 class ObjectDatabase {
 private:
-  static ObjectPath get_object_path(const std::string &hash, Repository &repo);
-
 public:
+  static ObjectPath get_object_path(const std::string &hash, Repository &repo);
   /**
    * generate and Return the SHA-Hash for the object
    */
@@ -34,6 +33,6 @@ public:
    * The find_object method helps to find full object by taking in different
    * type of identifier
    */
-  static std::string find_object(Repository &repo, const std::string &sha,
+  static std::string find_object(const std::string &sha, Repository &repo,
                                  bool follow = true);
 };

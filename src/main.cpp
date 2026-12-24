@@ -9,6 +9,7 @@ int main(int argc, char *argv[]) {
   setup_commit(app);
   setup_hash_object(app);
   setup_cat_file(app);
+  setup_log(app);
 
   CLI11_PARSE(app, argc, argv);
 
