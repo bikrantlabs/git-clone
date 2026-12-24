@@ -23,7 +23,8 @@ std::string ObjectDatabase::write(GitObject &object, Repository &repo) {
 ObjectPath ObjectDatabase::get_object_path(const std::string &hash,
                                            Repository &repo) {
   if (hash.length() != 40) {
-    throw runtime_error("Invalid hash length. Should be 40!");
+    throw runtime_error("Invalid hash length. Should be 40! Received: " +
+                        std::to_string(hash.length()));
   }
   auto dirname = hash.substr(0, 2);
   auto filename = hash.substr(2, hash.length());
@@ -48,4 +49,11 @@ std::string ObjectDatabase::generate_hash(GitObject &object) {
   auto content = object.serialize();
   auto hash = sha1::hash(content);
   return hash;
+}
+
+std::string ObjectDatabase::find_object(const std::string &sha,
+                                        Repository &repo, bool follow) {
+
+  // TODO: Implement later
+  return sha;
 }
